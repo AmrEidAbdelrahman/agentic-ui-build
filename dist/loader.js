@@ -1,7 +1,8 @@
 import {
   shouldTransform,
   transformSource
-} from "./chunk-O2WCKEQD.js";
+} from "./chunk-ZJ2QYUE5.js";
+import "./chunk-DDJUDMPY.js";
 
 // src/options.ts
 function toTransformOptions(raw, fallbackRoot) {

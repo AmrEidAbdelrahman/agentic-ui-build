@@ -1,5 +1,6 @@
 import { type SourceAttributeOptions } from './transform.js';
 import type { LoaderOptions } from './options.js';
+import { type AgenticUIOptions } from './config.js';
 export type { SourceAttributeOptions } from './transform.js';
 /** Absolute path of the CommonJS loader, which webpack and Turbopack can both load. */
 export declare function loaderPath(): string;
@@ -25,6 +26,12 @@ interface Compiler {
             rules: unknown[];
         };
     };
+    /** webpack 5 hands plugins its own exports, so this package needn't depend on webpack. */
+    webpack?: {
+        DefinePlugin: new (definitions: Record<string, string>) => {
+            apply(compiler: never): void;
+        };
+    };
 }
 /**
  * webpack plugin.
@@ -40,3 +47,18 @@ export declare class AgenticSourcePlugin {
     apply(compiler: Compiler): void;
 }
 export default AgenticSourcePlugin;
+/**
+ * The toolbar's package config for this build, plus source attributes: gives the page
+ * `__AGENTIC_UI__`. Reads AGENTIC_UI_* from the environment; mode "development" is the
+ * development environment, any other mode production unless AGENTIC_UI_ENV or APP_ENV says.
+ *
+ * ```js
+ * const { AgenticUIPlugin } = require('@agentic-ui/build-plugin/webpack');
+ * module.exports = { plugins: [new AgenticUIPlugin({ config: require('./agentic-ui.config.cjs') })] };
+ * ```
+ */
+export declare class AgenticUIPlugin {
+    private readonly options;
+    constructor(options?: AgenticUIOptions);
+    apply(compiler: Compiler): void;
+}

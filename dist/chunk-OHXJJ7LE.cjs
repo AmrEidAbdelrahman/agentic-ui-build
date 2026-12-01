@@ -2,7 +2,13 @@
 
 
 
-var _chunkVLJ3LUHDcjs = require('./chunk-VLJ3LUHD.cjs');
+var _chunkQQFEQJZ5cjs = require('./chunk-QQFEQJZ5.cjs');
+
+
+
+
+
+var _chunk3VETTWJOcjs = require('./chunk-3VETTWJO.cjs');
 
 // src/next.ts
 var TURBOPACK_GLOBS = ["*.tsx", "*.jsx", "*.js", "*.mjs"];
@@ -10,7 +16,7 @@ function turbopackRules(existing, options) {
   const rules = { ...existing };
   const condition = options.dev ? { not: "foreign" } : { all: [{ not: "foreign" }, { not: "development" }] };
   const ours = {
-    loaders: [{ loader: _chunkVLJ3LUHDcjs.loaderPath.call(void 0, ), options: _chunkVLJ3LUHDcjs.loaderOptions.call(void 0, options, process.cwd()) }],
+    loaders: [{ loader: _chunkQQFEQJZ5cjs.loaderPath.call(void 0, ), options: _chunkQQFEQJZ5cjs.loaderOptions.call(void 0, options, process.cwd()) }],
     condition
   };
   for (const glob of TURBOPACK_GLOBS) {
@@ -28,7 +34,7 @@ function apply(config, options) {
       if (ctx.dev && !options.dev) return out;
       out.module ??= {};
       out.module.rules ??= [];
-      out.module.rules.unshift(_chunkVLJ3LUHDcjs.webpackRule.call(void 0, options, ctx.dir));
+      out.module.rules.unshift(_chunkQQFEQJZ5cjs.webpackRule.call(void 0, options, ctx.dir));
       return out;
     },
     turbopack: { ...config.turbopack, rules: turbopackRules(_optionalChain([config, 'access', _ => _.turbopack, 'optionalAccess', _2 => _2.rules]), options) }
@@ -39,9 +45,23 @@ function withAgenticSource(config = {}, options = {}) {
   if (typeof config === "function") return async (phase, ctx) => apply(await config(phase, ctx), options);
   return apply(config, options);
 }
+function applyUI(config, phase, options) {
+  const resolved = _chunk3VETTWJOcjs.resolveForBuild.call(void 0, options, process.env, phase === "phase-development-server" ? "development" : "production");
+  const value = _chunk3VETTWJOcjs.defineValue.call(void 0, resolved);
+  const out = { ...config, compiler: { ...config.compiler, define: { ..._optionalChain([config, 'access', _3 => _3.compiler, 'optionalAccess', _4 => _4.define]), [_chunk3VETTWJOcjs.DEFINE_NAME]: value ? JSON.stringify(value) : false } } };
+  const source = _chunk3VETTWJOcjs.sourceOptions.call(void 0, options, resolved);
+  return source ? apply(out, source) : out;
+}
+function withAgenticUI(config = {}, options = {}) {
+  return async (phase, ctx) => {
+    const c = typeof config === "function" ? await config(phase, ctx) : config;
+    return applyUI(c, phase, options);
+  };
+}
 var next_default = withAgenticSource;
 
 
 
 
-exports.withAgenticSource = withAgenticSource; exports.next_default = next_default;
+
+exports.withAgenticSource = withAgenticSource; exports.withAgenticUI = withAgenticUI; exports.next_default = next_default;

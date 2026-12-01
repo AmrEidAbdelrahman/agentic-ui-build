@@ -13,7 +13,7 @@ export interface SourceAttributeOptions {
     sourceAttribute?: string;
     /** Attribute naming the enclosing component, or `false` to leave it out. Default `data-component`. */
     componentAttribute?: string | false;
-    /** Files to transform. Default `.js`, `.jsx`, `.mjs` and `.tsx`. */
+    /** Files to transform. Default `.js`, `.jsx`, `.mjs`, `.tsx`, `.vue` and `.svelte`. */
     include?: RegExp;
     /** Files to skip. Default anything under `node_modules`. */
     exclude?: RegExp;

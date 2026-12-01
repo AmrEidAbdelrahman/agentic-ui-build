@@ -2,7 +2,13 @@ import {
   loaderOptions,
   loaderPath,
   webpackRule
-} from "./chunk-S6IT456X.js";
+} from "./chunk-T2MIJZAO.js";
+import {
+  DEFINE_NAME,
+  defineValue,
+  resolveForBuild,
+  sourceOptions
+} from "./chunk-V5ZKIOZO.js";
 
 // src/next.ts
 var TURBOPACK_GLOBS = ["*.tsx", "*.jsx", "*.js", "*.mjs"];
@@ -39,9 +45,23 @@ function withAgenticSource(config = {}, options = {}) {
   if (typeof config === "function") return async (phase, ctx) => apply(await config(phase, ctx), options);
   return apply(config, options);
 }
+function applyUI(config, phase, options) {
+  const resolved = resolveForBuild(options, process.env, phase === "phase-development-server" ? "development" : "production");
+  const value = defineValue(resolved);
+  const out = { ...config, compiler: { ...config.compiler, define: { ...config.compiler?.define, [DEFINE_NAME]: value ? JSON.stringify(value) : false } } };
+  const source = sourceOptions(options, resolved);
+  return source ? apply(out, source) : out;
+}
+function withAgenticUI(config = {}, options = {}) {
+  return async (phase, ctx) => {
+    const c = typeof config === "function" ? await config(phase, ctx) : config;
+    return applyUI(c, phase, options);
+  };
+}
 var next_default = withAgenticSource;
 
 export {
   withAgenticSource,
+  withAgenticUI,
   next_default
 };

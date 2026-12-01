@@ -1,8 +1,16 @@
 import {
+  DEFINE_NAME,
+  defineValue,
+  resolveForBuild,
+  sourceOptions
+} from "./chunk-V5ZKIOZO.js";
+import {
   DEFAULT_EXCLUDE,
-  DEFAULT_INCLUDE,
+  DEFAULT_INCLUDE
+} from "./chunk-ZJ2QYUE5.js";
+import {
   __dirname
-} from "./chunk-O2WCKEQD.js";
+} from "./chunk-DDJUDMPY.js";
 
 // src/webpack.ts
 import { join } from "path";
@@ -41,11 +49,27 @@ var AgenticSourcePlugin = class {
   }
 };
 var webpack_default = AgenticSourcePlugin;
+var AgenticUIPlugin = class {
+  constructor(options = {}) {
+    this.options = options;
+  }
+  options;
+  apply(compiler) {
+    const dev = compiler.options.mode === "development";
+    const resolved = resolveForBuild(this.options, process.env, dev ? "development" : "production");
+    const Define = compiler.webpack?.DefinePlugin;
+    if (!Define) throw new Error("Agentic UI: AgenticUIPlugin needs webpack 5.");
+    new Define({ [DEFINE_NAME]: JSON.stringify(defineValue(resolved)) }).apply(compiler);
+    const source = sourceOptions(this.options, resolved);
+    if (source && (source.dev || !dev)) compiler.options.module.rules.unshift(webpackRule(source, compiler.options.context ?? compiler.context));
+  }
+};
 
 export {
   loaderPath,
   loaderOptions,
   webpackRule,
   AgenticSourcePlugin,
-  webpack_default
+  webpack_default,
+  AgenticUIPlugin
 };
