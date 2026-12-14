@@ -3,7 +3,7 @@
 
 
 
-var _chunk3VETTWJOcjs = require('./chunk-3VETTWJO.cjs');
+var _chunkM4LOQJLZcjs = require('./chunk-M4LOQJLZ.cjs');
 
 
 
@@ -56,11 +56,11 @@ var AgenticUIPlugin = class {
   
   apply(compiler) {
     const dev = compiler.options.mode === "development";
-    const resolved = _chunk3VETTWJOcjs.resolveForBuild.call(void 0, this.options, process.env, dev ? "development" : "production");
+    const resolved = _chunkM4LOQJLZcjs.resolveForBuild.call(void 0, this.options, process.env, dev ? "development" : "production");
     const Define = _optionalChain([compiler, 'access', _ => _.webpack, 'optionalAccess', _2 => _2.DefinePlugin]);
     if (!Define) throw new Error("Agentic UI: AgenticUIPlugin needs webpack 5.");
-    new Define({ [_chunk3VETTWJOcjs.DEFINE_NAME]: JSON.stringify(_chunk3VETTWJOcjs.defineValue.call(void 0, resolved)) }).apply(compiler);
-    const source = _chunk3VETTWJOcjs.sourceOptions.call(void 0, this.options, resolved);
+    new Define({ [_chunkM4LOQJLZcjs.DEFINE_NAME]: JSON.stringify(_chunkM4LOQJLZcjs.defineValue.call(void 0, resolved)) }).apply(compiler);
+    const source = _chunkM4LOQJLZcjs.sourceOptions.call(void 0, this.options, resolved);
     if (source && (source.dev || !dev)) compiler.options.module.rules.unshift(webpackRule(source, _nullishCoalesce(compiler.options.context, () => ( compiler.context))));
   }
 };

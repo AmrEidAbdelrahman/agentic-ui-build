@@ -5,8 +5,8 @@
 
 
 
-var _chunkQQFEQJZ5cjs = require('./chunk-QQFEQJZ5.cjs');
-require('./chunk-3VETTWJO.cjs');
+var _chunkSQAT6WU3cjs = require('./chunk-SQAT6WU3.cjs');
+require('./chunk-M4LOQJLZ.cjs');
 require('./chunk-4ML3EV64.cjs');
 require('./chunk-FXCKPYUL.cjs');
 
@@ -16,4 +16,4 @@ require('./chunk-FXCKPYUL.cjs');
 
 
 
-exports.AgenticSourcePlugin = _chunkQQFEQJZ5cjs.AgenticSourcePlugin; exports.AgenticUIPlugin = _chunkQQFEQJZ5cjs.AgenticUIPlugin; exports.default = _chunkQQFEQJZ5cjs.webpack_default; exports.loaderOptions = _chunkQQFEQJZ5cjs.loaderOptions; exports.loaderPath = _chunkQQFEQJZ5cjs.loaderPath; exports.webpackRule = _chunkQQFEQJZ5cjs.webpackRule;
+exports.AgenticSourcePlugin = _chunkSQAT6WU3cjs.AgenticSourcePlugin; exports.AgenticUIPlugin = _chunkSQAT6WU3cjs.AgenticUIPlugin; exports.default = _chunkSQAT6WU3cjs.webpack_default; exports.loaderOptions = _chunkSQAT6WU3cjs.loaderOptions; exports.loaderPath = _chunkSQAT6WU3cjs.loaderPath; exports.webpackRule = _chunkSQAT6WU3cjs.webpackRule;

@@ -4,7 +4,7 @@
 
 
 
-var _chunk3VETTWJOcjs = require('./chunk-3VETTWJO.cjs');
+var _chunkM4LOQJLZcjs = require('./chunk-M4LOQJLZ.cjs');
 require('./chunk-FXCKPYUL.cjs');
 
 
@@ -12,4 +12,4 @@ require('./chunk-FXCKPYUL.cjs');
 
 
 
-exports.AgenticUIConfigError = _chunk3VETTWJOcjs.AgenticUIConfigError; exports.DEFINE_NAME = _chunk3VETTWJOcjs.DEFINE_NAME; exports.defineValue = _chunk3VETTWJOcjs.defineValue; exports.resolveForBuild = _chunk3VETTWJOcjs.resolveForBuild; exports.sourceOptions = _chunk3VETTWJOcjs.sourceOptions;
+exports.AgenticUIConfigError = _chunkM4LOQJLZcjs.AgenticUIConfigError; exports.DEFINE_NAME = _chunkM4LOQJLZcjs.DEFINE_NAME; exports.defineValue = _chunkM4LOQJLZcjs.defineValue; exports.resolveForBuild = _chunkM4LOQJLZcjs.resolveForBuild; exports.sourceOptions = _chunkM4LOQJLZcjs.sourceOptions;

@@ -3,14 +3,15 @@ import {
   defineValue,
   resolveForBuild,
   sourceOptions
-} from "./chunk-V5ZKIOZO.js";
+} from "./chunk-ORSIWLS7.js";
 import {
   shouldTransform,
   transformSource
 } from "./chunk-ZJ2QYUE5.js";
 
 // src/vite.ts
-import { resolve } from "path";
+import { existsSync } from "fs";
+import { basename, join, resolve } from "path";
 function agenticSource(options = {}) {
   let root = options.root;
   return {
@@ -27,6 +28,18 @@ function agenticSource(options = {}) {
   };
 }
 var vite_default = agenticSource;
+var CONFIG_FILES = ["agentic-ui.config.ts", "agentic-ui.config.mts", "agentic-ui.config.js", "agentic-ui.config.mjs", "agentic-ui.config.cjs"];
+async function loadConfigFile(root) {
+  const file = CONFIG_FILES.map((f) => join(root, f)).find((f) => existsSync(f));
+  if (!file) return void 0;
+  const vite = await import("vite");
+  if (typeof vite.runnerImport !== "function") {
+    throw new Error(`Agentic UI: this Vite can't load ${basename(file)} by itself (that needs Vite 6.1 or later). Pass it in: agenticUI({ config }) with \`import config from './${basename(file)}'\`.`);
+  }
+  const { module } = await vite.runnerImport(file, { root, configFile: false, logLevel: "silent" });
+  if (!module.default) throw new Error(`Agentic UI: ${basename(file)} has no default export. Export the config: export default defineConfig({ ... }).`);
+  return module.default;
+}
 function agenticUI(options = {}) {
   let resolved;
   let source = null;
@@ -40,7 +53,8 @@ function agenticUI(options = {}) {
       const envDir = typeof user.envDir === "string" ? resolve(root, user.envDir) : root;
       const { loadEnv } = await import("vite");
       const vars = { ...loadEnv(env.mode, envDir, ""), ...process.env };
-      resolved = resolveForBuild(options, vars, env.mode);
+      const config = options.config ?? await loadConfigFile(root);
+      resolved = resolveForBuild({ ...options, config }, vars, env.mode);
       return { define: { [DEFINE_NAME]: JSON.stringify(defineValue(resolved)) } };
     },
     configResolved(config) {
@@ -57,5 +71,6 @@ function agenticUI(options = {}) {
 export {
   agenticSource,
   vite_default,
+  CONFIG_FILES,
   agenticUI
 };

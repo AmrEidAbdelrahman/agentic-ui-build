@@ -2,13 +2,13 @@ import {
   loaderOptions,
   loaderPath,
   webpackRule
-} from "./chunk-T2MIJZAO.js";
+} from "./chunk-WJUS57GH.js";
 import {
   DEFINE_NAME,
   defineValue,
   resolveForBuild,
   sourceOptions
-} from "./chunk-V5ZKIOZO.js";
+} from "./chunk-ORSIWLS7.js";
 
 // src/next.ts
 var TURBOPACK_GLOBS = ["*.tsx", "*.jsx", "*.js", "*.mjs"];

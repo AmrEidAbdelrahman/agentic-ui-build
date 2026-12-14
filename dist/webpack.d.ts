@@ -37,7 +37,7 @@ interface Compiler {
  * webpack plugin.
  *
  * ```js
- * const { AgenticSourcePlugin } = require('@agentic-ui/build-plugin/webpack');
+ * const { AgenticSourcePlugin } = require('@agentic-ui-dev-tool/build-plugin/webpack');
  * module.exports = { plugins: [new AgenticSourcePlugin({ enabled: process.env.APP_ENV === 'staging' })] };
  * ```
  */
@@ -53,7 +53,7 @@ export default AgenticSourcePlugin;
  * development environment, any other mode production unless AGENTIC_UI_ENV or APP_ENV says.
  *
  * ```js
- * const { AgenticUIPlugin } = require('@agentic-ui/build-plugin/webpack');
+ * const { AgenticUIPlugin } = require('@agentic-ui-dev-tool/build-plugin/webpack');
  * module.exports = { plugins: [new AgenticUIPlugin({ config: require('./agentic-ui.config.cjs') })] };
  * ```
  */

@@ -32,7 +32,7 @@ type NextConfigFn = (phase: string, ctx: {
  * Wraps a Next.js config. Works with webpack and Turbopack builds.
  *
  * ```js
- * import { withAgenticSource } from '@agentic-ui/build-plugin/next';
+ * import { withAgenticSource } from '@agentic-ui-dev-tool/build-plugin/next';
  * export default withAgenticSource(nextConfig, { enabled: process.env.APP_ENV === 'staging' });
  * ```
  */
@@ -46,7 +46,7 @@ export declare function withAgenticSource(config: NextConfigFn, options?: Source
  *
  * ```ts
  * // next.config.ts
- * import { withAgenticUI } from '@agentic-ui/build-plugin/next';
+ * import { withAgenticUI } from '@agentic-ui-dev-tool/build-plugin/next';
  * import uiConfig from './agentic-ui.config';
  * export default withAgenticUI(nextConfig, { config: uiConfig });
  * ```

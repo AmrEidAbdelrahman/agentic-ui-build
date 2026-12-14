@@ -1,6 +1,6 @@
 {
-  "name": "@agentic-ui/build-plugin",
-  "version": "0.3.0",
+  "name": "@agentic-ui-dev-tool/build-plugin",
+  "version": "0.3.1",
   "license": "MIT",
   "type": "module",
   "description": "Vite, webpack and Next.js plugin that adds data-source=\"file:line:col\" and data-component to host elements in JSX, Vue and Svelte files, so Agentic UI notes from staging name the component and file.",
@@ -40,15 +40,39 @@
     "magic-string": "^1.4.5"
   },
   "peerDependencies": {
-    "vite": ">=5"
+    "vite": ">=5",
+    "@agentic-ui-dev-tool/toolbar": ">=0.8.2"
   },
   "peerDependenciesMeta": {
     "vite": {
+      "optional": true
+    },
+    "@agentic-ui-dev-tool/toolbar": {
       "optional": true
     }
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AmrEidAbdelrahman/agentic-ui-build.git"
+  },
+  "homepage": "https://github.com/AmrEidAbdelrahman/agentic-ui-build#readme",
+  "bugs": {
+    "url": "https://github.com/AmrEidAbdelrahman/agentic-ui-build/issues"
+  },
+  "keywords": [
+    "vite",
+    "webpack",
+    "nextjs",
+    "plugin",
+    "data-source",
+    "react",
+    "vue",
+    "svelte",
+    "staging",
+    "agentic-ui"
+  ],
+  "author": "Amr Eid",
+  "publishConfig": {
+    "access": "public"
   }
 }

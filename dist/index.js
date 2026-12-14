@@ -1,24 +1,24 @@
 import {
   withAgenticSource,
   withAgenticUI
-} from "./chunk-TJ6DKDRT.js";
+} from "./chunk-7CRYSGPR.js";
 import {
   agenticSource,
   agenticUI
-} from "./chunk-MTDJUHE2.js";
+} from "./chunk-GMKVDLXG.js";
 import {
   AgenticSourcePlugin,
   AgenticUIPlugin,
   loaderPath,
   webpackRule
-} from "./chunk-T2MIJZAO.js";
+} from "./chunk-WJUS57GH.js";
 import {
   AgenticUIConfigError,
   DEFINE_NAME,
   defineValue,
   resolveForBuild,
   sourceOptions
-} from "./chunk-V5ZKIOZO.js";
+} from "./chunk-ORSIWLS7.js";
 import {
   DEFAULT_EXCLUDE,
   DEFAULT_INCLUDE,
